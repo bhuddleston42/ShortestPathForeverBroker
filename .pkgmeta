@@ -11,5 +11,5 @@ ignore:
   - tools
   - assets
 required-dependencies:
-  - 1708599-shortest-path-forever
-  - 1796337-forevercore
+  - shortest-path-forever
+  - forevercore
