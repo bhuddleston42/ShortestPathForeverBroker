@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: Shortest Path Forever Broker
+## Notes: Shows the active SPF destination and provides journey controls in a DataBroker display.
+## Author: Baraius
+## Version: 1.0.3
+## Dependencies: ShortestPathForever, ForeverCore
+## OptionalDeps: Bazooka
+## IconTexture: Interface\AddOns\ShortestPathForever\media\Icon
+
+Libs\LibStub.lua
+Libs\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1.lua
+Broker.lua
