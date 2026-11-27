@@ -3,6 +3,7 @@
 ## Notes: Shows the active SPF destination and provides journey controls in a DataBroker display.
 ## Author: Baraius
 ## Version: 1.0.3
+## X-Curse-Project-ID: 1836141
 ## Dependencies: ShortestPathForever, ForeverCore
 ## OptionalDeps: Bazooka
 ## IconTexture: Interface\AddOns\ShortestPathForever\media\Icon
