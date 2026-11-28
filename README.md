@@ -1,28 +1,16 @@
 # Shortest Path Forever Broker
 
-Navigation status and controls for your LibDataBroker display.
+Keep your active destination and journey status visible on a LibDataBroker bar in WoW Forever.
 
-For **World of Warcraft: Forever** (interface 16001).
+- Shows your destination and current travel status.
+- Hover for more journey information.
+- Left-click opens the world map; right-click opens the journey menu.
 
-- Current destination, route ownership and travel status.
-- Quick access to Shortest Path Forever controls.
-- Works with broker displays such as Bazooka.
+## Setup
 
-## Requirements
+Requires [Shortest Path Forever](https://www.curseforge.com/wow/addons/shortest-path-forever) and its ForeverCore library. Use a LibDataBroker display such as Bazooka and enable the **Shortest Path Forever** object.
 
-ShortestPathForever, ForeverCore
-
-Optional integrations: Bazooka.
-
-A LibDataBroker display such as Bazooka is needed to show broker controls.
-
-## Controls
-
-Use the Shortest Path Forever broker object.
-
-## Installation
-
-Install through CurseForge or extract the ZIP into your Forever Interface/AddOns folder. Keep the packaged folder name `ShortestPathForever_LDB` unchanged; this also preserves existing saved settings. Enable the listed dependencies.
+[Source code](https://github.com/bhuddleston42/ShortestPathForeverBroker) · [Report an issue](https://github.com/bhuddleston42/ShortestPathForeverBroker/issues)
 
 ## Publishing
 
