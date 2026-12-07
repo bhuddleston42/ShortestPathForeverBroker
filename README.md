@@ -8,7 +8,15 @@ Keep your active destination and journey status visible on a LibDataBroker bar i
 
 ## Setup
 
-Requires [Shortest Path Forever](https://www.curseforge.com/wow/addons/shortest-path-forever) and its ForeverCore library. Use a LibDataBroker display such as Bazooka and enable the **Shortest Path Forever** object.
+Requires [Shortest Path Forever](https://www.curseforge.com/wow/addons/shortest-path-forever) and its ForeverCore library.
+
+## Put it on your bar
+
+A broker is a small icon or live readout from an addon. Choose **Shortest Path Forever** to see your destination and journey status.
+
+- **Ellesmere UI** — In Data Bars, add a **Broker Plugin** block and choose the source.
+- **Daylight** — Pick the broker for a **Data Texts** slot in the Info Panel.
+- **Standalone bars** — Try the new [Broker Warden](https://github.com/bhuddleston42/BrokerWarden), Titan Panel or Bazooka. One display is enough.
 
 [Source code](https://github.com/bhuddleston42/ShortestPathForeverBroker) · [Report an issue](https://github.com/bhuddleston42/ShortestPathForeverBroker/issues)
 
