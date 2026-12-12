@@ -1,3 +1,7 @@
+## 1.0.4
+
+- Added **Route to current RXP step** to the journey menu when a RestedXP guide is active.
+
 ## 1.0.3
 
 - Published the standalone Shortest Path Forever Broker companion for WoW Forever.

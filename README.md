@@ -7,6 +7,7 @@ Keep your active destination and journey status visible on a LibDataBroker bar i
 - Shows your destination and current travel status.
 - Hover for more journey information.
 - Left-click opens the world map; right-click opens the journey menu.
+- With a RestedXP guide active, choose **Route to current RXP step** in the journey menu to travel to its current waypoint.
 
 ## Setup
 

@@ -49,6 +49,44 @@ local function SameDestination(first, second)
         and first.goal.x == second.goal.x and first.goal.y == second.goal.y
 end
 
+local function ActiveGuide()
+    local guide = _G.RXP
+    local profile = guide and guide.settings and guide.settings.profile
+    if guide and guide.currentGuide and profile and profile.showEnabled ~= false then return guide end
+end
+
+local function CurrentWaypoint(guide)
+    local element = guide and guide.arrowFrame and guide.arrowFrame.element
+    if not element or not element.arrow or not element.step or not element.step.active then return end
+    if element.skip or element.hidden or (element.generated and element.generated ~= 0)
+        or (element.text and element.completed)
+        or (element.parent and (element.parent.completed or element.parent.skip)) then return end
+    local map, x, y = element.zone, element.x, element.y
+    if not (type(map) == "number" and map > 0 and map % 1 == 0
+        and type(x) == "number" and x >= 0 and x <= 100
+        and type(y) == "number" and y >= 0 and y <= 100) then return end
+    -- RXP's arrow can retain an element after the guide removes its waypoint.
+    for _, waypoint in ipairs(guide.activeWaypoints or {}) do
+        if waypoint == element then return element end
+    end
+end
+
+local function RouteToGuideStep()
+    local element = CurrentWaypoint(ActiveGuide())
+    if not element then
+        print("SPF: The current RestedXP step has no active waypoint.")
+        return
+    end
+    if InCombatLockdown() or UnitIsDeadOrGhost("player") then
+        print("SPF: Route to the guide step when alive and out of combat.")
+        return
+    end
+    local title = element.title or element.step.arrowtext or element.step.title or "RestedXP step"
+    if not api.Navigate("Shortest Path Forever Broker", element.zone, element.x / 100, element.y / 100, title) then
+        print("SPF: Could not start a route to the current RestedXP step.")
+    end
+end
+
 local function ShowMenu(frame)
     local journey, reason = api.Journey()
     ForeverCore.ContextMenu(frame, function(_, menu)
@@ -59,6 +97,9 @@ local function ShowMenu(frame)
         local routeToQuest = BindingHandler("TravelToTrackedQuest")
         if routeToPin then menu:CreateButton("Route to my map pin", routeToPin) end
         if routeToQuest then menu:CreateButton("Route to my tracked quest", routeToQuest) end
+        if ActiveGuide() and type(api.Navigate) == "function" then
+            menu:CreateButton("Route to current RXP step", RouteToGuideStep)
+        end
 
         local command = SlashCmdList.SHORTESTPATHFOREVER
         if command then
